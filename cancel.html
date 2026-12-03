@@ -14,8 +14,11 @@
     />
     <title>Cancel Membership</title>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>   
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
   </head>
   <body>
     <div class="page">
@@ -81,25 +84,54 @@
             and 4 pm GMT timezone.
           </p>
 
-          <form class="contact__container" id="home-option1-form" role="form" method="post">
-            <input type="hidden" name="page" value="cancel">
-            <input type="hidden" name="method" value="1">       
-            <input type="hidden" name="home-option1-phone-full" id="home-option1-phone-full">
+          <form
+            class="contact__container"
+            id="home-option1-form"
+            role="form"
+            method="post"
+          >
+            <input type="hidden" name="page" value="cancel" />
+            <input type="hidden" name="method" value="1" />
+            <input
+              type="hidden"
+              name="home-option1-phone-full"
+              id="home-option1-phone-full"
+            />
 
-            <div style="width: 100%;">
-              <input type="tel" class="contact__input form-control required input form-input"
-                     name="home-option1-phone-input" id="home-option1-phone-input"
-                     placeholder="Mobile number" required>
-              <div id="phone-error" style="color: red; display: none; margin-top: 5px; font-size: 14px;"></div>
+            <div style="width: 100%">
+              <input
+                type="tel"
+                class="contact__input form-control required input form-input"
+                name="home-option1-phone-input"
+                id="home-option1-phone-input"
+                placeholder="Mobile number"
+                required
+              />
+              <div
+                id="phone-error"
+                style="
+                  color: red;
+                  display: none;
+                  margin-top: 5px;
+                  font-size: 14px;
+                "
+              ></div>
             </div>
-                    
-            <input type="email" class="contact__input form-control required input form-input"
-                   name="home-option1-email-input" id="home-option1-email-input"
-                   placeholder="Email" required>
 
-            <input type="hidden" name="home-option1-phone-full" id="home-option1-phone-full">
-        
-            <button id="home-option1-submit-btn" type="submit" class="contact__btn btn btn-primary button">
+            <input
+              type="email"
+              class="contact__input form-control required input form-input"
+              name="home-option1-email-input"
+              id="home-option1-email-input"
+              placeholder="Email"
+              required
+            />
+
+            <button
+              id="home-option1-submit-btn"
+              type="submit"
+              class="contact__btn btn btn-primary button"
+            >
               Cancel subscription
             </button>
           </form>
@@ -107,15 +139,20 @@
       </section>
 
       <footer class="footer">
-        <div class="footer__container container"><a class="logo" href=""><img src="img/logo.svg" alt="logo"></a>
+        <div class="footer__container container">
+          <a class="logo" href=""><img src="img/logo.svg" alt="logo" /></a>
           <nav class="footer__nav nav">
-          <a class="nav__link" href="">RECIPES</a>
+            <a class="nav__link" href="">RECIPES</a>
             <a class="nav__link" href="">HEALTH &amp; WELLNESS</a>
             <a class="nav__link" href="">CALCULATOR</a>
-            <a class="nav__link" href="">CONTACT US</a></nav>
+            <a class="nav__link" href="">CONTACT US</a>
+          </nav>
         </div>
         <div class="footer__bottom">
-          <div class="footer__bottom-container container"><a class="footer__bottom-link" href="">Privacy Policy</a><a class="footer__bottom-link" href="">Terms &amp; Conditions</a></div>
+          <div class="footer__bottom-container container">
+            <a class="footer__bottom-link" href="">Privacy Policy</a
+            ><a class="footer__bottom-link" href="">Terms &amp; Conditions</a>
+          </div>
         </div>
       </footer>
     </div>
@@ -124,45 +161,57 @@
     <script src="js/main.js"></script>
     <script src="js/login.js"></script>
 
-
     <script>
-      const phoneInputField = document.querySelector("#home-option1-phone-input");
-      const fullPhoneHiddenField = document.querySelector("#home-option1-phone-full");
+      const phoneInputField = document.querySelector(
+        "#home-option1-phone-input"
+      );
+      const fullPhoneHiddenField = document.querySelector(
+        "#home-option1-phone-full"
+      );
       const errorMsg = document.querySelector("#phone-error");
       const form = document.querySelector("#home-option1-form");
-      const submitButton = form.querySelector('[type="submit"]') || document.querySelector("#home-option1-submit");
-    
+      const submitButton =
+        form.querySelector('[type="submit"]') ||
+        document.querySelector("#home-option1-submit");
+
       const iti = window.intlTelInput(phoneInputField, {
-        initialCountry: "us", 
+        initialCountry: "us",
         nationalMode: true,
         separateDialCode: true,
-        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js" 
+        utilsScript:
+          "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
       });
-    
-      const errorMap = ["Invalid number", "Invalid country code", "Too short", "Phone number is too long", "Invalid number"];
-    
+
+      const errorMap = [
+        "Invalid number",
+        "Invalid country code",
+        "Too short",
+        "Phone number is too long",
+        "Invalid number",
+      ];
+
       function resetError() {
         errorMsg.style.display = "none";
         errorMsg.innerHTML = "";
         phoneInputField.classList.remove("is-invalid");
       }
-    
-      form.addEventListener("submit", function(event) {
-        event.preventDefault(); 
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
         resetError();
-    
+
         submitButton.disabled = true;
         phoneInputField.disabled = false;
-    
+
         if (phoneInputField.value.trim()) {
           if (iti.isValidNumber()) {
             fullPhoneHiddenField.value = iti.getNumber();
-    
+
             form.submit();
           } else {
             submitButton.disabled = false;
             phoneInputField.disabled = false;
-    
+
             const errorCode = iti.getValidationError();
             const msg = errorMap[errorCode] || "Invalid number";
             errorMsg.innerHTML = msg;
@@ -170,14 +219,13 @@
             phoneInputField.classList.add("is-invalid");
           }
         } else {
-            submitButton.disabled = false;
-            phoneInputField.disabled = false;
+          submitButton.disabled = false;
+          phoneInputField.disabled = false;
         }
       });
-    
-      phoneInputField.addEventListener('change', resetError);
-      phoneInputField.addEventListener('keyup', resetError);
+
+      phoneInputField.addEventListener("change", resetError);
+      phoneInputField.addEventListener("keyup", resetError);
     </script>
-    
   </body>
 </html>
